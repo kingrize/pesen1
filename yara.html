@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Animation (Fixed)</title>
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #FFFFFF;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            font-weight: 600; /* Semi-bold */
+            padding: 0 25px; /* Jarak aman dari tepi layar */
+            box-sizing: border-box;
+        }
+
+        /* Wadah untuk teks, agar layoutnya rapi */
+        .typing-container {
+            width: 100%;
+            text-align: center; /* Teks dan kursor akan selalu di tengah */
+        }
+
+        /* Target teks yang akan dianimasikan */
+        #typing-text {
+            color: #000000;
+            font-size: 2.5em; /* Ukuran font di desktop */
+            word-wrap: break-word; /* Memastikan teks bisa turun baris */
+            
+            /* Kursor dibuat dengan border di sisi kanan */
+            border-right: 4px solid #000000;
+            
+            /* Animasi HANYA untuk kursor berkedip */
+            animation: blink-caret .75s step-end infinite;
+        }
+
+        /* Keyframes untuk animasi kursor berkedip */
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #000000; }
+        }
+
+        /* Style tambahan untuk layar kecil (mobile) */
+        @media (max-width: 600px) {
+            #typing-text {
+                font-size: 1.8em; /* Ukuran font dikecilkan di mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="typing-container">
+        <p id="typing-text"></p>
+    </div>
+
+    <script>
+        // Ambil elemen target berdasarkan ID-nya
+        const targetElement = document.getElementById('typing-text');
+        
+        // Teks lengkap yang ingin ditampilkan
+        const textToType = "Mimi kenalin ini biu, biu mau yara 1 yaaa";
+        
+        // Variabel untuk melacak posisi karakter
+        let charIndex = 0;
+
+        function typeCharacter() {
+            // Cek apakah masih ada karakter yang perlu diketik
+            if (charIndex < textToType.length) {
+                // Tambahkan satu karakter ke dalam elemen
+                targetElement.textContent += textToType.charAt(charIndex);
+                charIndex++;
+                // Ulangi fungsi ini setelah jeda singkat
+                setTimeout(typeCharacter, 100); // Angka 100 adalah kecepatan ketik dalam milidetik
+            }
+        }
+
+        // Mulai animasi saat halaman selesai dimuat
+        document.addEventListener('DOMContentLoaded', typeCharacter);
+    </script>
+
+</body>
+</html>
